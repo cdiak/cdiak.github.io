@@ -229,6 +229,9 @@
     .appbar .apptitle { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; color: var(--ink); text-align: center; }
     .appbar .apptools { justify-self: end; font-family: var(--mono); font-size: 0.58rem; color: var(--muted); }
     .appbody { display: grid; grid-template-columns: 0.95fr 1.6fr 0.95fr; min-height: 232px; }
+    .appbody.slopbody { grid-template-columns: 1.25fr 1fr; min-height: 0; }
+    .slopbody .frow b { color: var(--ink); font-weight: 600; }
+    .slopbody .center-pane { justify-content: center; }
     .pane { padding: 0.6rem 0.65rem; min-width: 0; }
     .pane + .pane { border-left: 1px solid var(--faint); }
     .plabel { font-family: var(--mono); font-size: 0.49rem; letter-spacing: 0.16em; text-transform: uppercase;
@@ -313,7 +316,7 @@
       <div class="col-inner">
 
         <p class="intro-lead">
-          A deterministic symbolic knowledge system for LLM conversation exports. Turns chat histories from ChatGPT, Claude, and Grok into a cross-linked Obsidian vault backed by a symbolic extensional database.
+          A library of everything you said to a language model, and everything it said back. Afterslop gives each turn a description in a small formal language, so a search is exact: a turn matches because its description implies the pattern.
         </p>
         <p class="citation">
           Based on David E. Shaw's 1980 dissertation on conceptual matching:
@@ -321,62 +324,62 @@
         </p>
 
         <div class="downloads">
-          <!-- DMGs live on PUBLIC cdiak.github.io releases (private afterslop repo assets 404 for guests) -->
-          <a href="https://github.com/cdiak/cdiak.github.io/releases/download/v0.2.2/afterslop_0.2.2_aarch64.dmg" class="download-btn">
-            Download for Apple Silicon <span class="arch">v0.2.2 · aarch64</span>
-          </a>
-          <a href="https://github.com/cdiak/cdiak.github.io/releases/download/v0.2.2/afterslop_0.2.2_x86_64.dmg" class="download-btn">
-            Download for Intel <span class="arch">v0.2.2 · x86_64</span>
+          <!-- The DMG is on the PUBLIC releases of cdiak.github.io (the source repository is private) -->
+          <a href="https://github.com/cdiak/cdiak.github.io/releases/download/v4.0.0/Afterslop-4.0.0-arm64.dmg" class="download-btn">
+            Download for Apple Silicon <span class="arch">v4.0.0 · arm64</span>
           </a>
         </div>
+        <p class="citation">The app is signed and notarized. It was built and tested on macOS 27.</p>
 
         <h2 class="section-title">Getting Started</h2>
         <ol>
-          <li>Download and open Afterslop.</li>
-          <li>Export your tutoring sessions (ChatGPT, Claude, or Grok) and put the zip files in one folder.</li>
-          <li>Drag the zips into the app window.</li>
-          <li>Choose <strong>donny</strong> (local Llama via proxy) and click <strong>Start Local Proxy</strong>.</li>
-          <li>Run the pipeline and wait for it to finish.</li>
-          <li>Press <strong>Cmd + L</strong> to open the agent chat and start exploring.</li>
+          <li>Download the disk image and open it. Drag Afterslop to Applications.</li>
+          <li>Open Afterslop. A new window has an empty library, and it says so under the feather.</li>
+          <li>Drop a <code>.slop</code> file on the window, and press <strong>Open this library</strong>.</li>
+          <li>Choose your agent in the pill at the bottom: Claude Code or Codex, under your own login.</li>
+          <li>Ask the library a question.</li>
         </ol>
+
+        <h2 class="section-title">The .slop file</h2>
+        <p>A <code>.slop</code> file is one library in one file. It holds each turn, each description, the vocabulary, the collections, and the newest snapshot. A computer that opens it has the same library. No model runs, and nothing is labeled again.</p>
+        <ul>
+          <li><strong>To write one:</strong> open Settings and press <strong>Export the library</strong>. The file goes to your Downloads folder. A library of 21,000 turns is about 140 MB, and the export takes half a minute.</li>
+          <li><strong>To open one:</strong> drop it on the window, or open it with a double click. A small panel says what the file holds. One press opens it.</li>
+          <li><strong>Nothing is deleted.</strong> If the window has a library already, that library moves aside first.</li>
+          <li><strong>It is as private as your library.</strong> The file holds every turn, also each turn that is kept on your machine. The tier of each turn travels with it, so the second computer keeps the same turns from its agents. Send the file only by a way that you trust.</li>
+          <li><strong>It is a plain archive.</strong> A <code>.slop</code> file is a tar archive with gzip compression. Its first entry, <code>slop.sexp</code>, says what the file is. <code>tar -tzf library.slop</code> lists it on any computer.</li>
+        </ul>
 
         <h2 class="section-title">Background</h2>
-        <p><strong>Afterslop is a tool for collecting and organizing model behaviors from LLM export data.</strong></p>
-        <p>It turns your exported conversations into a usable knowledge base in the following way:</p>
-        <ul>
-          <li>It creates an Obsidian-style vault from all the conversations you import, across ChatGPT, Claude, and Grok.</li>
-          <li>Each individual exchange (a turn) gets its own file and a formal description that captures the underlying structure of what happened.</li>
-          <li>These structured descriptions allow a conceptual matching algorithm to run across your data. Instead of relying on keywords or embedding similarity, the system can find turns that are related at the level of their logical structure.</li>
-          <li>The matching approach is inspired by David E. Shaw's doctoral thesis on knowledge-based retrieval on relational databases.</li>
-        </ul>
-        <p>The key idea behind the system is that the <strong>turn</strong>, not the full conversation thread, is the right unit of analysis for analyzing user-LLM interactions. Tasking usually happens at the level of individual turns. Because the real value in most tutoring work lives at that granular level, giving each turn a structured description makes certain conceptual patterns visible and comparable in ways that would otherwise be hard to find.</p>
-        <p>A useful way to understand how the matching works is "description implies description." For example, if a turn is described as the model breaking a hard problem into smaller steps and solving them one by one, the matching rules can recognize that this turn also counts as an example of structured reasoning — even if those exact words were never used. The formal descriptions let the system draw these connections automatically. <em>The plate at right walks one turn through exactly this path: ingest, sloptimization, and out into the Structure Vault.</em></p>
+        <p><strong>The unit of your work with a model is not the chat. It is the turn:</strong> one thing you asked, and the answer you got. A chat is long, it wanders, and it is buried in a list. Afterslop takes each turn, describes it, and puts it in a library where turns can point at each other.</p>
+        <p>A useful way to understand the matching is "description implies description." If a turn is described as a model that breaks a hard problem into smaller steps, the rules know that this turn is also an example of structured reasoning, even if no one used those words. There are no embeddings and no "close enough", and the program can show the proof of each match.</p>
+        <p>Chain of thought wrote the reasoning of a model out to the context window. Afterslop writes the structure of your conversations out to a library.</p>
 
-        <h2 class="section-title">Workflow</h2>
-        <p>Here's a practical way most tutors use Afterslop:</p>
-        <ol>
-          <li><strong>Export your data</strong> — Export the conversations you want to work with from any provider and put the zip files in one folder.</li>
-          <li><strong>Open Afterslop and drop the files</strong> — Drag the zips into the app window. It will detect the providers automatically.</li>
-          <li><strong>Choose a description provider</strong> — <strong>donny</strong> (local Llama 3.1-8B via the built-in proxy) is the easiest and cheapest way to start. Grok models generally give sharper descriptions but cost tokens.</li>
-          <li><strong>Start the local proxy</strong> (if using donny) — Click the button to launch the local model server.</li>
-          <li><strong>Run the pipeline</strong> — Let the app process your files. This is the longest step.</li>
-          <li><strong>Use the agent chat (<code>Cmd + L</code>)</strong> to explore and organize what you found.</li>
-        </ol>
-        <p><strong>Using the agent chat effectively</strong></p>
-        <p>Grok 4.3 is currently one of the strongest models for writing good search patterns in the agent. When asking it to find examples or create collections, give it clear instructions so it doesn't overly restrict the results. Useful prompts often include lines like:</p>
+        <h2 class="section-title">In the window</h2>
         <ul>
-          <li>"Write a broad pattern that catches as many relevant cases as possible, even if some results are noisy."</li>
-          <li>"Prioritize recall over precision for now — I can refine afterward."</li>
-          <li>"Avoid adding too many extra constraints that would make the results too narrow."</li>
-          <li>"Return the full list of matches rather than summarizing or truncating."</li>
+          <li><strong>It runs your own agent.</strong> Afterslop starts Claude Code or Codex under your login. The agent has one tool: the library. It cannot edit your files or run your code.</li>
+          <li><strong>Every answer cites its turns.</strong> A small number in the text is a turn. Click it and read the turn itself, in the thread that it came from.</li>
+          <li><strong>You can see time.</strong> The line at the right is your whole history. Each mark is a turn that the agent read for this answer.</li>
+          <li><strong>You can continue any conversation, with any model.</strong> Open a turn from 2023 and press "Continue from here".</li>
+          <li><strong>Collections and the chart.</strong> The Library shows your subjects as ink on paper, and each collection has its own colour.</li>
+          <li><strong>You can talk to it.</strong> Press the microphone and say your question.</li>
         </ul>
+
+        <h2 class="section-title">A library from your exports</h2>
+        <p>This release opens a library from a <code>.slop</code> file. To build a library from your exports inside the window is the next step. The commands for it exist today:</p>
+        <ul>
+          <li><code>afterslop import chatgpt &lt;export.zip&gt;</code>, and the same for <code>claude</code> and <code>grok</code>.</li>
+          <li><code>afterslop capture</code> reads the sessions of Claude Code and Codex on the computer.</li>
+          <li><code>afterslop describe</code> and <code>afterslop build</code> then describe each turn and make a snapshot.</li>
+        </ul>
+        <p>The command is inside the app, at <code>/Applications/Afterslop.app/Contents/Resources/program/bin/afterslop</code>.</p>
 
         <h2 class="section-title">Notes</h2>
         <ul>
-          <li>The normal Grok models (especially Grok 4.3 and Grok 4 Fast) work reliably in the agent chat for finding patterns and saving collections.</li>
-          <li>The deeper "Grok Build" integration inside the desktop app is currently not working well. If you want the full visible-reasoning experience, it's currently better to use the main Grok Build interface together with the CLI tools.</li>
-          <li>The local model (<code>donny</code>) is the lowest-friction way to get started. The quality is good enough for a lot of collection-building work.</li>
-          <li>You can always re-run the pipeline later with a stronger model if you want higher-quality descriptions on the same data.</li>
+          <li>The app is for Apple Silicon only.</li>
+          <li>The window needs Claude Code or Codex on the computer, each signed in. Settings says which it finds.</li>
+          <li>Dictation sends each clip to OpenAI, and it needs your OpenAI key in the Keychain of that computer.</li>
+          <li>Your library is in <code>~/Library/Application Support/Afterslop/</code>. An agent reads open turns only. A turn that looks private is kept on your machine, and no model sees it.</li>
         </ul>
 
         <div class="afterslop-footer">
@@ -469,8 +472,8 @@
         <div class="stage-label">What it does</div>
         <div class="snips">
           <div class="snip">
-            <div class="sh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l2-2a4 4 0 1 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-2 2a4 4 0 1 0 5.66 5.66l1-1"/></svg>Obsidian vault</div>
-            <p>Every turn becomes a linked note in a cross-referenced vault.</p>
+            <div class="sh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l2-2a4 4 0 1 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-2 2a4 4 0 1 0 5.66 5.66l1-1"/></svg>One library</div>
+            <p>Every turn of every provider is in one library, on your machine.</p>
           </div>
           <div class="snip">
             <div class="sh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v5"/><path d="M12 9H6v5"/><path d="M12 9h6v5"/></svg>Structural descriptions</div>
@@ -481,8 +484,8 @@
             <p>Finds turns that are kin by logical structure — not keywords or embeddings.</p>
           </div>
           <div class="snip">
-            <div class="sh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10h-8l-4 3v-3H5z"/></svg>Agent chat</div>
-            <p>Ask questions and build collections across everything you imported.</p>
+            <div class="sh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10h-8l-4 3v-3H5z"/></svg>Your agent</div>
+            <p>Your own Claude Code or Codex asks the library, and cites each turn.</p>
           </div>
         </div>
 
@@ -491,53 +494,37 @@
           <path class="arrow" d="M350 40 l -5 -7 h 10 z"/>
         </svg>
 
-        <!-- OUTPUT: the vault, cartoonified -->
-        <div class="stage-label">The vault</div>
+        <!-- OUTPUT: the library file -->
+        <div class="stage-label">The library file</div>
         <div class="appwin">
           <div class="appbar">
-            <div class="dots"><i style="background:#e0695b"></i><i style="background:#e0ad55"></i><i style="background:#74b85f"></i></div>
-            <div class="apptitle">afterslop</div>
-            <div class="apptools">◐&nbsp;&nbsp;×</div>
+            <div class="dots"></div>
+            <div class="apptitle">library.slop</div>
+            <div class="apptools">tar · gzip</div>
           </div>
-          <div class="appbody">
+          <div class="appbody slopbody">
             <div class="pane">
-              <div class="plabel">Project</div>
-              <div class="frow"><svg viewBox="0 0 16 12"><path d="M1.5 3.2a1 1 0 0 1 1-1H6l1.3 1.4h6.2a1 1 0 0 1 1 1v5.2a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z"/></svg>.grok</div>
-              <div class="frow"><svg viewBox="0 0 16 12"><path d="M1.5 3.2a1 1 0 0 1 1-1H6l1.3 1.4h6.2a1 1 0 0 1 1 1v5.2a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z"/></svg>server</div>
-              <div class="frow"><svg viewBox="0 0 16 12"><path d="M4 1.4h5l3 3v6a.6.6 0 0 1-.6.6H4a.6.6 0 0 1-.6-.6V2a.6.6 0 0 1 .6-.6z"/></svg>README.md</div>
-              <div class="plabel"><span class="gdot"></span>Vocabulary</div>
-              <div class="frow"><svg viewBox="0 0 16 12"><path d="M1.5 3.2a1 1 0 0 1 1-1H6l1.3 1.4h6.2a1 1 0 0 1 1 1v5.2a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z"/></svg>ai-data-science-tutor</div>
-              <div class="frow"><svg viewBox="0 0 16 12"><path d="M1.5 3.2a1 1 0 0 1 1-1H6l1.3 1.4h6.2a1 1 0 0 1 1 1v5.2a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z"/></svg>applied-math-tutor</div>
-              <div class="frow"><svg viewBox="0 0 16 12"><path d="M1.5 3.2a1 1 0 0 1 1-1H6l1.3 1.4h6.2a1 1 0 0 1 1 1v5.2a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z"/></svg>biology-tutor</div>
-              <div class="plabel"><span class="gdot"></span>Vault</div>
-              <div class="frow"><svg viewBox="0 0 16 12"><path d="M1.5 3.2a1 1 0 0 1 1-1H6l1.3 1.4h6.2a1 1 0 0 1 1 1v5.2a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z"/></svg>collections</div>
-              <div class="frow"><svg viewBox="0 0 16 12"><path d="M1.5 3.2a1 1 0 0 1 1-1H6l1.3 1.4h6.2a1 1 0 0 1 1 1v5.2a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z"/></svg>threads</div>
-              <div class="frow"><svg viewBox="0 0 16 12"><path d="M1.5 3.2a1 1 0 0 1 1-1H6l1.3 1.4h6.2a1 1 0 0 1 1 1v5.2a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z"/></svg>turns</div>
+              <div class="plabel">Holds</div>
+              <div class="frow"><b>slop.sexp</b>&nbsp;&nbsp;the manifest</div>
+              <div class="frow"><b>turns/</b>&nbsp;&nbsp;each turn, as it came</div>
+              <div class="frow"><b>descriptions/</b>&nbsp;&nbsp;each description</div>
+              <div class="frow"><b>kb/</b>&nbsp;&nbsp;the vocabulary and the rules</div>
+              <div class="frow"><b>collections/</b>&nbsp;&nbsp;your collections</div>
+              <div class="frow"><b>privacy/</b>&nbsp;&nbsp;the tier of each turn</div>
+              <div class="frow"><b>snapshots/</b>&nbsp;&nbsp;the newest snapshot</div>
             </div>
             <div class="pane center-pane">
-              <div class="atitle">Afterslop</div>
-              <div class="asub">a symbolic KB for model behavior design</div>
               <img src="./feather.png" class="afeather brand" alt="">
               <div class="dropzone">
-                <div class="dz-hint">Drop ChatGPT, Claude, or Grok exports (ZIP or .json) here.</div>
-                <span class="dz-btn">Choose Files…</span>
+                <div class="dz-hint">Settings → Export the library, on the first Mac.<br>Drop the file on the window, on the second.</div>
               </div>
-              <div class="astats">The vault holds <b>98</b> turns across <b>72</b> threads, in <b>1</b> collection.</div>
+              <div class="astats">The same library on both, with <b>no</b> new labeling.</div>
             </div>
-            <div class="pane right-pane">
-              <div class="rhead"><div class="plabel" style="margin:0">Agent</div><span class="rtag">Grok 4.3</span></div>
-              <div class="agent-empty">Ask a question about your vault,<br>or run a pattern match.</div>
-              <div class="agent-input"><span>Ask about your vault…</span><span>➤</span></div>
-            </div>
-          </div>
-          <div class="appstatus">
-            <span class="live"><i></i>&nbsp;98 turns · 72 threads · 1 collection</span>
-            <span>Proxy: offline · Settings</span>
           </div>
         </div>
 
         <figcaption>
-          <span class="figno">Fig.</span> — From provider exports to a cross-linked vault, one turn at a time.
+          <span class="figno">Fig.</span> — From provider exports to one library, and from one Mac to the next in one file.
         </figcaption>
       </figure>
     </div>

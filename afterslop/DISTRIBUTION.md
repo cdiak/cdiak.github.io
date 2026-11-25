@@ -1,26 +1,24 @@
 # Afterslop public downloads
 
-The marketing page is at https://cdiak.github.io/afterslop/ (public).
+The page is at https://cdiak.github.io/afterslop/. It has an access code, and search engines are asked not to list it.
 
-Source code and private builds live in **cdiak/afterslop** (private).  
-**Release DMG URLs must not point at that repo** — GitHub returns 404 for guests.
+Source code is in **cdiak/afterslop-v4** (private).
+**The DMG link must not point at that repository**: GitHub returns 404 for a guest.
 
 ## Public DMG hosting
 
-Upload notarized DMGs to **cdiak/cdiak.github.io** Releases (public):
+The notarized DMG is an asset of a release of **cdiak/cdiak.github.io** (public). Anyone who has the link can download it.
 
 ```bash
-cd ~/Development/Projects/xAI/afterslop-v2
-./bin/publish-public-dmg all
+cd afterslop-v4
+bin/build-release                 # the signed app and the disk image
+bin/notarize afterslop-notary     # Apple checks it; the ticket is stapled
+gh release create v4.0.0 var/build/release/Afterslop-4.0.0-arm64.dmg \
+  --repo cdiak/cdiak.github.io --title "Afterslop 4.0.0" --notes "Afterslop 4.0.0 for Apple Silicon."
 ```
 
-Then verify (logged out or private window):
+Then check, in a private window:
 
-- https://github.com/cdiak/cdiak.github.io/releases/download/v0.2.2/afterslop_0.2.2_aarch64.dmg
-- https://github.com/cdiak/cdiak.github.io/releases/download/v0.2.2/afterslop_0.2.2_x86_64.dmg
+- https://github.com/cdiak/cdiak.github.io/releases/download/v4.0.0/Afterslop-4.0.0-arm64.dmg
 
-Update `afterslop/index.html` if the tag or filenames change.
-
-## Optional: private repo releases
-
-`./bin/publish-release-dmg` on **cdiak/afterslop** is for collaborators only (same binaries, private GitHub auth).
+Update `afterslop/index.html` when the tag or the file name changes.
