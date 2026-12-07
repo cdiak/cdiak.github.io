@@ -88,8 +88,16 @@
       opacity: 0;
       transition: opacity .35s ease;
     }
-    .rootmark:hover image { opacity: 0; }
-    .rootmark:hover text { opacity: 1; }
+    .rootmark:hover image, .rootmark.named image { opacity: 0; }
+    .rootmark:hover text, .rootmark.named text { opacity: 1; }
+
+    /* the bio arrives a token at a time; hidden tokens keep their place */
+    .bio .tk { visibility: hidden; }
+    .bio .tk.on { visibility: visible; }
+    .bio .caret {
+      display: inline-block; width: 0.5em; height: 1em; margin-left: 1px;
+      background: var(--muted); vertical-align: -0.12em;
+    }
     .grammar .cat  { fill: var(--bright); font-size: 16px; font-style: italic; }
     .grammar .leaf text { fill: var(--link); font-size: 14px; }
     .grammar .leaf:hover text { text-decoration: underline; }
@@ -413,13 +421,55 @@
         if (done) clearInterval(rootTick);
       }, 55);
     }
-    function restName() { clearInterval(rootTick); rootText.textContent = rootName; }
+
+    // The bio streams in like an early language model: a syllable or so at a
+    // time. It starts as the last row of the tree lands, and runs a little
+    // faster than a person reads.
+    function streamBio() {
+      const bio = document.querySelector('.bio');
+      const tokens = [];
+      const walker = document.createTreeWalker(bio, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (const node of nodes) {
+        if (!node.nodeValue.trim()) continue;
+        const frag = document.createDocumentFragment();
+        // words, cut into pieces of about one syllable; spaces ride with the piece before
+        for (const word of node.nodeValue.match(/\s*\S+\s*/g) || []) {
+          for (const piece of word.match(/\s*\S{1,4}(?:\S(?!\S))?\s*/g) || [word]) {
+            const span = document.createElement('span');
+            span.className = 'tk';
+            span.textContent = piece;
+            span.dataset.end = node.parentNode.tagName === 'P' && node === node.parentNode.lastChild ? '1' : '';
+            frag.appendChild(span);
+            tokens.push(span);
+          }
+        }
+        node.parentNode.replaceChild(frag, node);
+      }
+      const caret = document.createElement('span');
+      caret.className = 'caret';
+      let i = 0;
+      const step = () => {
+        if (i >= tokens.length) { caret.remove(); return; }
+        const tk = tokens[i++];
+        tk.classList.add('on');
+        tk.after(caret);
+        const pause = tk.dataset.end && tk === tk.parentNode.lastElementChild.previousElementSibling ? 160 : 0;
+        setTimeout(step, 13 + Math.random() * 14 + pause);
+      };
+      setTimeout(step, startAt(550) + 250);              // as the leaves begin to land
+    }
 
     if (!still) {
       unfold();
+      streamBio();
       rootmark.addEventListener('click', unfold);
-      rootmark.addEventListener('mouseenter', spinName);
-      rootmark.addEventListener('mouseleave', restName);
+      // the first hover spins the name out of the signature, and then it stays
+      rootmark.addEventListener('mouseenter', () => {
+        rootmark.classList.add('named');
+        spinName();
+      }, { once: true });
     }
   </script>
 </body>
