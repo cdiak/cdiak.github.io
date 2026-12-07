@@ -40,9 +40,9 @@
 
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --text: #1a1a1a;
-  --muted: #6e6e6e;
+  --bg: #eef0f2;
+  --text: #2c3238;
+  --muted: #6d747b;
   
   /* --- SEMANTIC BRAND PALETTE --- */
   --brand-harvard:      #A51C30;
@@ -64,9 +64,9 @@
   --accent: var(--brand-chernik);
 
   /* Codebox / Tree Variables */
-  --code-bg: #f9f9f9;
-  --code-text: #2c2c2c;
-  --tree-line: #b0b0b0;
+  --code-bg: #e7eaec;
+  --code-text: #2c3238;
+  --tree-line: #a7aeb4;
 
   /* --- PORTFOLIO SECTION COLORS (ROYGBIV, bespoke) --- */
   --port-red:    hsl(356, 72%, 52%);  /* portfolio/ */
@@ -84,9 +84,9 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #000000;
-  --text: #e0e0e0;
-  --muted: #888888;
+  --bg: #23282d;
+  --text: #c8ccd0;
+  --muted: #8b9197;
   
   /* --- DARK MODE ADJUSTMENTS --- */
   --brand-harvard:      #ff4d6d;
@@ -104,9 +104,9 @@
   --accent: var(--brand-interlochen);
 
   /* Codebox Variables */
-  --code-bg: #111111;
-  --code-text: #cccccc;
-  --tree-line: #444444;
+  --code-bg: #1f2428;
+  --code-text: #c8ccd0;
+  --tree-line: #5c646c;
 
   /* --- PORTFOLIO SECTION COLORS (dark-mode tuned) --- */
   --port-red:    hsl(356, 86%, 64%);
