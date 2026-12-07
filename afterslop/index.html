@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Afterslop · Chris Diak</title>
-  <meta name="robots" content="noindex, nofollow">
 
   <!-- Set theme before first paint to prevent flash (matches the portfolio) -->
   <script>
@@ -15,6 +14,7 @@
     })();
   </script>
 
+  <link rel="stylesheet" href="/gray.css">
   <style>
     /* ============================================================
        AFTERSLOP — a private leaf, set in the Principia idiom.
@@ -22,32 +22,25 @@
        → OUTPUT) holds the right column.
     ============================================================ */
 
+    /* Colors come from /gray.css (Make It Gray). Only the three provider hues are local. */
     :root {
-      color-scheme: light;
-      --paper: #f7f1e3;
-      --ink:   #211c14;
-      --muted: #7c7263;
-      --faint: #ddd3bd;
-
-      --g-grok:    hsl(210, 70%, 42%);
-      --g-chatgpt: hsl(150, 48%, 34%);
-      --g-claude:  hsl(18, 78%, 48%);
-      --accent:    hsl(18, 78%, 48%);
-
-      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif;
-      --mono:  ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    }
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --paper: #16130d;
-      --ink:   #e9e2d0;
-      --muted: #93897a;
-      --faint: #322c20;
+      --paper: var(--mig-bg);
+      --ink:   var(--mig-ink);
+      --muted: var(--mig-muted);
+      --faint: var(--mig-rule);
+      --accent: var(--mig-link);
 
       --g-grok:    hsl(210, 80%, 66%);
       --g-chatgpt: hsl(150, 52%, 58%);
       --g-claude:  hsl(20, 88%, 62%);
-      --accent:    hsl(20, 88%, 62%);
+
+      --serif: var(--mig-serif);
+      --mono:  ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --g-grok:    hsl(210, 70%, 42%);
+      --g-chatgpt: hsl(150, 48%, 34%);
+      --g-claude:  hsl(18, 78%, 48%);
     }
 
     * { box-sizing: border-box; }
@@ -80,30 +73,6 @@
       cursor: pointer; color: var(--muted); font-size: 1.05rem; padding: 0.25rem;
     }
     #theme-toggle:hover { color: var(--ink); }
-
-    /* ---------- password gate ---------- */
-    #gate { position: fixed; inset: 0; z-index: 50; background: var(--paper);
-            display: flex; align-items: center; justify-content: center; }
-    #gate.hidden { display: none; }
-    .gate-inner { width: 100%; max-width: 380px; padding: 0 24px; text-align: center; }
-    .gate-brand { width: min(280px, 80vw); height: auto; margin: 0 auto 22px; }
-    .gate-inner p { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em;
-                    text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
-    .gate-form { display: flex; gap: 10px; }
-    .gate-form input {
-      flex: 1; padding: 11px 14px; border-radius: 5px; border: 1px solid var(--faint);
-      background: transparent; color: var(--ink); font-family: var(--mono); font-size: 0.9rem; outline: none;
-      transition: border-color 0.2s;
-    }
-    .gate-form input:focus { border-color: var(--ink); }
-    .gate-form button {
-      padding: 11px 20px; border-radius: 5px; border: 1px solid var(--ink);
-      background: transparent; color: var(--ink); font-family: var(--mono); font-size: 0.82rem;
-      letter-spacing: 0.06em; cursor: pointer; transition: background 0.15s, color 0.15s;
-    }
-    .gate-form button:hover { background: var(--ink); color: var(--paper); }
-    .gate-error { font-family: var(--mono); font-size: 0.72rem; color: #c0392b; margin-top: 14px; min-height: 1.2em; }
-    [data-theme="dark"] .gate-error { color: #f87171; }
 
     /* ---------- the leaf: text left, pipeline plate right ---------- */
     .leaf {
@@ -295,21 +264,9 @@
   </header>
   <button id="theme-toggle" aria-label="Toggle dark mode">◐</button>
 
-  <!-- ============ Password Gate ============ -->
-  <div id="gate">
-    <div class="gate-inner">
-      <img src="./logo.png" alt="Afterslop" class="gate-brand brand">
-      <p>Private link — enter access code</p>
-      <form class="gate-form" onsubmit="checkPassword(event)">
-        <input type="password" id="pw" placeholder="access code" autocomplete="off" autofocus>
-        <button type="submit">Enter</button>
-      </form>
-      <div class="gate-error" id="error"></div>
-    </div>
-  </div>
+  <p class="ai-note">Written by AI.</p>
 
-  <!-- ============ Content (hidden until unlocked) ============ -->
-  <div class="leaf hidden" id="content">
+  <div class="leaf" id="content">
 
     <!-- ---------- text column (left) ---------- -->
     <main>
@@ -557,36 +514,6 @@
       if (!s) return;
       p.addEventListener("mouseenter", () => s.classList.add("bright"));
       p.addEventListener("mouseleave", () => s.classList.remove("bright"));
-    });
-
-    /* ============================================================
-       PASSWORD GATE
-    ============================================================ */
-    const PASSWORD_HASH = 'ae418b0949617d9480e58bcd97ffc8307dc152d4518ef6c968e2daaa199bb423';
-    function sha256(str) {
-      const buffer = new TextEncoder().encode(str);
-      return crypto.subtle.digest('SHA-256', buffer).then(hash =>
-        Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join(''));
-    }
-    async function checkPassword(e) {
-      e.preventDefault();
-      const input = document.getElementById('pw').value.trim();
-      const errorEl = document.getElementById('error');
-      if (!input) { errorEl.textContent = 'Please enter the access code.'; return; }
-      const hash = await sha256(input);
-      if (hash === PASSWORD_HASH) { sessionStorage.setItem('afterslop_unlocked','1'); unlock(); }
-      else { errorEl.textContent = 'Incorrect access code.'; document.getElementById('pw').value=''; }
-    }
-    function unlock() {
-      document.getElementById('gate').classList.add('hidden');
-      document.getElementById('content').classList.remove('hidden');
-    }
-    if (sessionStorage.getItem('afterslop_unlocked') === '1') {
-      document.getElementById('gate').classList.add('hidden');
-      document.getElementById('content').classList.remove('hidden');
-    }
-    document.getElementById('pw').addEventListener('input', () => {
-      document.getElementById('error').textContent = '';
     });
   </script>
 </body>

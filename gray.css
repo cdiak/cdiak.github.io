@@ -1,0 +1,54 @@
+/* ============================================================
+   Make It Gray — the one palette of cdiak.github.io.
+   Dark is the home page, verbatim. Light is the same gray
+   family, inverted. A page maps its own variables onto these.
+   The same values ship in the "Make It Gray" Obsidian theme.
+============================================================ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --mig-bg: #23282d;
+  --mig-bg-alt: #272c32;
+  --mig-bg-deep: #1f2428;
+  --mig-ink: #c8ccd0;
+  --mig-bright: #e2e5e8;
+  --mig-muted: #8b9197;
+  --mig-rule: #3b4149;
+  --mig-line: #5c646c;
+  --mig-link: #8ab4e8;
+  --mig-visited: #b49ae0;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --mig-bg: #eef0f2;
+  --mig-bg-alt: #e7eaec;
+  --mig-bg-deep: #e1e4e7;
+  --mig-ink: #2c3238;
+  --mig-bright: #1a1f24;
+  --mig-muted: #6d747b;
+  --mig-rule: #cdd2d6;
+  --mig-line: #a7aeb4;
+  --mig-link: #3f6ea8;
+  --mig-visited: #7a5cb8;
+}
+
+:root {
+  --mig-serif: "Anziano Pro", "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif;
+}
+
+/* A page whose prose a model wrote says so, quietly, at top left. */
+.ai-note {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.9rem;
+  z-index: 70;
+  margin: 0;
+  font-family: var(--mig-serif);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--mig-line);
+  pointer-events: none;
+}
