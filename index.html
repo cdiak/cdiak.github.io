@@ -391,9 +391,35 @@
         flap(t, startAt(Number(t.el.getAttribute('y'))) + 120);
       }
     }
+    // The signature resolves into the name the same way: on hover the letters
+    // spin until each one lands.
+    const rootmark = tree.querySelector('.rootmark');
+    const rootText = rootmark.querySelector('text');
+    const rootName = rootText.textContent;
+    let rootTick = null;
+    function spinName() {
+      clearInterval(rootTick);
+      const began = performance.now();
+      const settle = [...rootName].map((_, i) => 180 + i * 34 + Math.random() * 90);
+      rootTick = setInterval(() => {
+        const t = performance.now() - began;
+        let done = true;
+        rootText.textContent = [...rootName].map((ch, i) => {
+          if (t >= settle[i] || !/[a-z]/i.test(ch)) return ch;
+          done = false;
+          const g = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          return ch === ch.toUpperCase() ? g.toUpperCase() : g;
+        }).join('');
+        if (done) clearInterval(rootTick);
+      }, 55);
+    }
+    function restName() { clearInterval(rootTick); rootText.textContent = rootName; }
+
     if (!still) {
       unfold();
-      tree.querySelector('.rootmark').addEventListener('click', unfold);
+      rootmark.addEventListener('click', unfold);
+      rootmark.addEventListener('mouseenter', spinName);
+      rootmark.addEventListener('mouseleave', restName);
     }
   </script>
 </body>
