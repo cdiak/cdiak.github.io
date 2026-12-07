@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prompting is Work · Chris Diak</title>
-  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="How six Claude Opus releases answer questions about meaning in life, and how far a question moves the answer.">
   <script>
     (function () {
@@ -13,21 +12,20 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
+  <link rel="stylesheet" href="/gray.css">
   <style>
     /* Prompting is Work, version 2: a leaf in the Principia idiom.
        Frame colours are the validated categorical set (made, found, gift);
        "none" is a neutral, not a hue. Every chart has labels and a table view. */
+    /* Page colors come from /gray.css (Make It Gray). The frame hues are data, and stay. */
     :root {
-      color-scheme: light;
-      --paper: #f7f1e3; --ink: #211c14; --muted: #6f6656; --faint: #ddd3bd; --rule: #cfc4ab;
-      --made: #257de0; --found: #f47230; --gift: #00b894; --none: #d9d0bd; --none-ink: #211c14;
-      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif;
+      --paper: var(--mig-bg); --ink: var(--mig-ink); --muted: var(--mig-muted); --faint: var(--mig-rule); --rule: var(--mig-line);
+      --made: #338ced; --found: #e76624; --gift: #00a888; --none: var(--mig-line); --none-ink: var(--mig-bright);
+      --serif: var(--mig-serif);
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --paper: #16130d; --ink: #e9e2d0; --muted: #a0968a; --faint: #322c20; --rule: #474033;
-      --made: #338ced; --found: #e76624; --gift: #00a888; --none: #5a5346; --none-ink: #e9e2d0;
+    [data-theme="light"] {
+      --made: #257de0; --found: #f47230; --gift: #00b894; --none: var(--mig-rule); --none-ink: var(--mig-bright);
     }
     * { box-sizing: border-box; }
     html { background: var(--paper); color: var(--ink); }
@@ -151,6 +149,7 @@
   </style>
 </head>
 <body>
+<p class="ai-note">Written by AI.</p>
 <header>
   <a href="/" aria-label="Chris Diak, home"><img class="signature" src="../signature.png" alt="Chris Diak"></a>
   <button id="theme-toggle" aria-label="Toggle dark mode">◐</button>
