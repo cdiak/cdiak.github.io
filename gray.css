@@ -38,17 +38,14 @@
   --mig-serif: "Anziano Pro", "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif;
 }
 
-/* A page whose prose a model wrote says so, quietly, at top left. */
+/* A page whose prose a model wrote says so in its last line. */
 .ai-note {
-  position: absolute;
-  top: 0.4rem;
-  left: 0.9rem;
-  z-index: 70;
-  margin: 0;
+  margin: 2.2rem auto 1.4rem;
+  padding: 0 1rem;
+  text-align: center;
   font-family: var(--mig-serif);
-  font-size: 0.72rem;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--mig-line);
-  pointer-events: none;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--mig-muted);
 }
+.ai-note a { color: inherit; }
