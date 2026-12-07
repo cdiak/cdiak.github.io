@@ -74,6 +74,12 @@
     }
     #theme-toggle:hover { color: var(--ink); }
 
+    /* ---------- epigraph, above the lead ---------- */
+    .epigraph { margin: 0 0 1.6rem; padding-left: 1rem; border-left: 2px solid var(--faint); }
+    .epigraph p { margin: 0 0 0.3rem; font-style: italic; color: var(--ink); }
+    .epigraph footer { font-size: 0.86rem; color: var(--muted); }
+    .epigraph a { color: var(--muted); }
+
     /* ---------- the leaf: text left, pipeline plate right ---------- */
     .leaf {
       display: grid;
@@ -271,6 +277,11 @@
     <!-- ---------- text column (left) ---------- -->
     <main>
       <div class="col-inner">
+
+        <blockquote class="epigraph">
+          <p>The market to cleanup the mess left by AI will be nearly as big as the AI market.</p>
+          <footer>— <a href="https://x.com/nikitabier/status/2129667973866512665" target="_blank" rel="noreferrer">Nikita Bier</a></footer>
+        </blockquote>
 
         <p class="intro-lead">
           A library of everything you said to a language model, and everything it said back. Afterslop gives each turn a description in a small formal language, so a search is exact: a turn matches because its description implies the pattern.
