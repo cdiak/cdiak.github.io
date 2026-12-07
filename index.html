@@ -217,7 +217,7 @@
 
         <!-- Meaning -->
         <a class="leaf" href="http://tm4m.net/" target="_blank" rel="noreferrer"><text x="183" y="550">market for meaning</text></a>
-        <a class="leaf" href="https://colab.research.google.com/drive/1BVfLQoMnibbAywvjdCpBcVh0zAwYpzlY" target="_blank" rel="noreferrer"><text x="183" y="574">prompting is work</text></a>
+        <a class="leaf" href="/prompting-is-work/"><text x="183" y="574">prompting is work</text></a>
         <a class="leaf" href="https://drive.google.com/file/d/1qp23JthCggDm5ZVjXst9u1TDL74q7nfJ/view?usp=sharing" target="_blank" rel="noreferrer"><text x="183" y="598">is tcs possible?</text></a>
         <a class="leaf" href="https://drive.google.com/file/d/1hDDRSaJlDZccJnLGPBtefHnVJKp6GSss/view?usp=sharing" target="_blank" rel="noreferrer"><text x="183" y="622">form &amp; content</text></a>
         <a class="leaf" href="https://docs.google.com/document/d/1XxATL-AEDCxg-8ODUnXz20KYOdKFJiFCVpIiNWelg84/edit?usp=sharing" target="_blank" rel="noreferrer"><text x="183" y="646">religion &amp; semantics</text></a>
@@ -265,17 +265,17 @@
     <section class="bio">
 
       <p>
-        I'm a researcher, tinkerer, and field strategist working at
-        <a href="https://atlasignota.org/" target="_blank" rel="noreferrer">Atlas Ignota</a>
-        and the
+        I'm a researcher and tinkerer working at the
         <a href="https://www.mindbraincomputationlab.com/" target="_blank" rel="noreferrer">Lab for Mind, Brain, and Computation at Dartmouth College</a>.
-        A cognitive scientist by trade, my work focuses on cognitive security at Atlas Ignota
-        and cognitive architecture at Dartmouth. In essence, I study the structure of the mind,
-        the structure of thought, and the ways our technologies can be used to restructure thought.
+        A cognitive scientist by trade, my work focuses on cognitive architecture and model behavior.
+        In essence, I study the structure of the mind, the structure of thought, and the ways our
+        technologies can be used to restructure thought.
       </p>
 
       <p>
-        Previously, I restructured the thoughts of human beings at
+        Previously, I worked on epistemic security at
+        <a href="https://atlasignota.org/" target="_blank" rel="noreferrer">Atlas Ignota</a>,
+        and restructured the thoughts of human beings at
         <a href="https://chernikgroup.com/" target="_blank" rel="noreferrer">The Chernik Group</a>
         and language models at
         <a href="https://x.ai/" target="_blank" rel="noreferrer">xAI</a> and
@@ -342,6 +342,59 @@
           `translate(${anchor} 0) scale(${correction} 1) translate(${-anchor} 0)`);
       }
     }).observe(tree);
+
+    // The derivation opens from the root down. Branches draw, and each label
+    // flips into place like a split-flap board. Click the signature to replay.
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const GLYPHS = 'abcdefghijklmnopqrstuvwxyz';
+    const texts = [...tree.querySelectorAll('text:not(.root)')].map(el => ({ el, final: el.textContent }));
+    const strokes = [...tree.querySelectorAll('line, path')];
+    let timers = [];
+    const startAt = y => 150 + (y - 118) * 2.4;          // ms: lower rows open later
+
+    function flap({ el, final }, delay) {
+      el.style.visibility = 'hidden';
+      timers.push(setTimeout(() => {
+        el.style.visibility = 'visible';
+        const began = performance.now();
+        const settle = [...final].map((_, i) => 140 + i * 38 + Math.random() * 90);
+        const tick = setInterval(() => {
+          const t = performance.now() - began;
+          let done = true;
+          el.textContent = [...final].map((ch, i) => {
+            if (t >= settle[i] || !/[a-z]/i.test(ch)) return ch;
+            done = false;
+            const g = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            return ch === ch.toUpperCase() ? g.toUpperCase() : g;
+          }).join('');
+          if (done) clearInterval(tick);
+        }, 55);
+        timers.push(tick);
+      }, delay));
+    }
+
+    function unfold() {
+      timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+      timers = [];
+      for (const el of strokes) {
+        const y = el.tagName === 'line' ? Number(el.getAttribute('y1')) : 500;
+        el.setAttribute('pathLength', '1');
+        el.style.transition = 'none';
+        el.style.strokeDasharray = '1';
+        el.style.strokeDashoffset = '1';
+        el.getBoundingClientRect();                       // commit the closed state
+        el.style.transition = `stroke-dashoffset 420ms ease-out ${startAt(y)}ms`;
+        el.style.strokeDashoffset = '0';
+      }
+      for (const t of texts) {
+        t.el.textContent = t.final;
+        flap(t, startAt(Number(t.el.getAttribute('y'))) + 120);
+      }
+    }
+    if (!still) {
+      unfold();
+      tree.querySelector('.rootmark').addEventListener('click', unfold);
+    }
   </script>
 </body>
 </html>
