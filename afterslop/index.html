@@ -102,6 +102,7 @@
 
     .intro-lead { font-size: 1.1em; margin: 0 0 0.9rem; }
     .citation { font-size: 0.92rem; color: var(--muted); margin: 0 0 1.6rem; text-align: left; }
+    .film { display: block; width: 100%; height: auto; margin: 1.4rem 0 0.4rem; border: 1px solid var(--ink); background: var(--paper); }
     .downloads { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 0.4rem; }
     .download-btn {
       display: inline-flex; align-items: center; gap: 10px; padding: 0.6rem 1.1rem;
@@ -296,6 +297,11 @@
           </a>
         </div>
         <p class="citation">The app is signed and notarized. It was built and tested on macOS 27.</p>
+
+        <video class="film" controls muted playsinline preload="metadata" poster="./afterslop-launch.jpg" aria-label="Afterslop in two minutes: a library is built from exports, asked a question, and arranged">
+          <source src="./afterslop-launch.mp4" type="video/mp4">
+        </video>
+        <p class="citation">Afterslop in two minutes. The film has no sound.</p>
 
         <h2 class="section-title">Getting Started</h2>
         <ol>
