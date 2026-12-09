@@ -1,6 +1,8 @@
 # Afterslop public downloads
 
-The page is at https://cdiak.github.io/afterslop/. It has an access code, and search engines are asked not to list it.
+The page is at https://afterslop.com (repository **cdiak/afterslop.com**, which holds only the built page). Until the domain points at GitHub, the same build is here at https://cdiak.github.io/afterslop/.
+
+The page is sealed with a word: the text and the film are encrypted (AES-256-GCM, a key made from the word by PBKDF2 in the browser), so this public repository holds no readable text of it. The source and the build are in **cdiak/afterslop-v4**: `site/`, `bin/build-site`, and `docs/site.md`. Search engines are asked not to list it.
 
 Source code is in **cdiak/afterslop-v4** (private).
 **The DMG link must not point at that repository**: GitHub returns 404 for a guest.
