@@ -291,8 +291,8 @@
 
         <div class="downloads">
           <!-- The DMG is on the PUBLIC releases of cdiak.github.io (the source repository is private) -->
-          <a href="https://github.com/cdiak/cdiak.github.io/releases/download/v4.0.0/Afterslop-4.0.0-arm64.dmg" class="download-btn">
-            Download for Apple Silicon <span class="arch">v4.0.0 · arm64</span>
+          <a href="https://github.com/cdiak/cdiak.github.io/releases/download/v5.0.0/Afterslop-5.0.0-arm64.dmg" class="download-btn">
+            Download for Apple Silicon <span class="arch">v5.0.0 · arm64</span>
           </a>
         </div>
         <p class="citation">The app is signed and notarized. It was built and tested on macOS 27.</p>
@@ -320,6 +320,15 @@
         <p><strong>The unit of your work with a model is not the chat. It is the turn:</strong> one thing you asked, and the answer you got. A chat is long, it wanders, and it is buried in a list. Afterslop takes each turn, describes it, and puts it in a library where turns can point at each other.</p>
         <p>A useful way to understand the matching is "description implies description." If a turn is described as a model that breaks a hard problem into smaller steps, the rules know that this turn is also an example of structured reasoning, even if no one used those words. There are no embeddings and no "close enough", and the program can show the proof of each match.</p>
         <p>Chain of thought wrote the reasoning of a model out to the context window. Afterslop writes the structure of your conversations out to a library.</p>
+
+        <h2 class="section-title">New in version 5</h2>
+        <ul>
+          <li><strong>Where a text came from.</strong> Point Afterslop at a file or a repository, and it says which turn wrote which lines, when, and with which model. The answer is exact, and it says what it did not find.</li>
+          <li><strong>A collection can be shared without a conversation.</strong> A collection goes to another person as a small <code>.slop</code> file that holds its pattern and no turn. It finds the turns of the same subject in their library.</li>
+          <li><strong>A repository can carry its origins.</strong> One <code>.slop</code> file says which turns made which lines of a repository. It holds no line of code and no word of a conversation.</li>
+          <li><strong>It finds your conversations.</strong> A new library looks for your exports and for your sessions of Claude Code and Codex, and asks before it takes them in.</li>
+          <li><strong>It says when a newer version exists,</strong> when you ask. Your library stays where it is when you put a new version in Applications.</li>
+        </ul>
 
         <h2 class="section-title">In the window</h2>
         <ul>
